@@ -1,3 +1,6 @@
 * [Home](https://github.com/stfc/SoftwareStandards/wiki)
 * [Standards](https://github.com/stfc/SoftwareStandards/wiki/Coding-Standards)
-     * [Standards](https://github.com/stfc/SoftwareStandards/wiki/Javascript)
+     * [Java](https://github.com/stfc/SoftwareStandards/wiki/Java)
+     * [Python](https://github.com/stfc/SoftwareStandards/wiki/Python)
+     * [C++](https://github.com/stfc/SoftwareStandards/wiki/C++)
+     * [Javascript](https://github.com/stfc/SoftwareStandards/wiki/Javascript)
