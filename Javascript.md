@@ -131,11 +131,57 @@ When a chain of method calls is too long to fit on one line, there must be one c
   
 Defining a new function as part of a chained method call is acceptable, as long as the function is fairly simple. If the function is more than a few lines, or requires even simple logic, it should be defined beforehand.
 
-        var button = $("<button/>")
-            .addClass("btn-default")
-            .attr("id","add-button")
-            .attr("type","button")
-            .click(function() {
-                addDownloadURL();
-                increment++;
-            });
+    var button = $("<button/>")
+        .addClass("btn-default")
+        .attr("id","add-button")
+        .attr("type","button")
+        .click(function() {
+            addDownloadURL();
+            increment++;
+        });
+
+### Constructors
+
+Constructor functions should always be invoked with argument lists, even when such lists are empty.
+
+    throw new Error();
+    when = time || new Date();
+
+### Equality
+
+Strict equality checks (===) must be used in favor of abstract equality checks (==). The only exception is when checking for undefined and null by way of null. The use of == null is also acceptable in cases where only one of null or undefined may be logically encountered, such as uninitialized variables.
+
+    // Check for both undefined and null values, for some important reason.
+    undefOrNull == null;
+
+The following examples of == demonstrate why this is required:
+
+    '' == '0'           // false
+    0 == ''             // true
+    0 == '0'            // true
+
+    false == 'false'    // false
+    false == '0'        // true
+
+    false == undefined  // false
+    false == null       // false
+    null == undefined   // true
+
+    ' \t\r\n ' == 0     // true
+
+## Type Checks
+
+* String: typeof object === "string"
+* Number: typeof object === "number"
+* Boolean: typeof object === "boolean"
+* Object: typeof object === "object"
+* Plain Object: jQuery.isPlainObject( object )
+* Function: jQuery.isFunction( object )
+* Array: jQuery.isArray( object )
+* Element: object.nodeType
+* null: object === null
+* null or undefined: object == null
+* undefined:
+    * Global Variables: typeof variable === "undefined"
+    * Local Variables: variable === undefined
+    * Properties: object.prop === undefined
