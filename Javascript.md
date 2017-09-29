@@ -25,7 +25,6 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
 
 ### Bad Examples
 
-    // Bad
     if(condition) doSomething();
     while(!condition) iterating++;
     for(var i=0;i<100;i++) object[array[i]] = someFn(i);
@@ -45,3 +44,98 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
     while (!condition) {
         iterating++;
     }
+
+## Object and Array Expressions
+
+Object and array expressions can be on one line if they are short (remember the line length limits). When an expression is too long to fit on one line, there must be one property or element per line, with the opening and closing braces each on their own lines. Property names only need to be quoted if they are reserved words or contain special characters:
+
+### Bad Examples
+    map = { ready: 9,
+        when: 4, "you are": 15 };
+     
+    array = [ 9,
+        4,
+        15 ];
+ 
+    array = [ {
+        key: val
+    } ];
+ 
+    array = [ {
+        key: val
+    }, {
+        key2: val2
+    } ];
+ 
+### Good Examples
+    map = { ready: 9, when: 4, "you are": 15 };
+    //Alternatively
+    map = {
+        ready: 9,
+        when: 4,
+        "you are": 15
+    };
+
+    array = [ 9, 4, 15 ];
+    //Alternatively
+    array = [
+        9,
+        4,
+        15
+    ];
+     
+    array = [ { key: val } ];
+     
+    array = [ { key: val }, { key2: val2 } ];
+     
+    array = [
+        { key: val },
+        { key2: val2 }
+    ];
+
+## Multi-line Statements
+
+When a statement is too long to fit on one line, line breaks must occur after an operator.
+
+### Bad Example
+    var html = "<p>The sum of " + a + " and " + b + " plus " + c
+        + " is " + (a + b + c);
+ 
+### Good Examples
+    var html = "<p>The sum of " + a + " and " + b + " plus " + c +
+        " is " + (a + b + c);
+
+Lines should be broken into logical groups if it improves readability, such as splitting each expression of a ternary operator onto its own line even if both will fit on a single line.
+
+    var baz = firstCondition(foo) && secondCondition(bar) ?
+              qux(foo, bar) :
+              foo;   
+
+When a conditional is too long to fit on one line, successive lines must be indented one extra level to distinguish them from the body.
+
+    if ( firstCondition() && secondCondition() &&
+            thirdCondition() ) {
+        doStuff();
+    }
+
+### Chained Method Calls
+
+When a chain of method calls is too long to fit on one line, there must be one call per line, with the first call on a separate line from the object the methods are called on. If the method changes the context, an extra level of indentation must be used.
+
+    elements
+        .addClass("foo")
+        .children()
+            .html("hello")
+        .end()
+        .appendTo("body");
+  
+Defining a new function as part of a chained method call is acceptable, as long as the function is fairly simple. If the function is more than a few lines, or requires even simple logic, it should be defined beforehand.
+
+        var button = $("<button/>")
+            .addClass("btn-default")
+            .attr("id","add-button")
+            .attr("type","button")
+            .click(function() {
+                addDownloadURL();
+                increment++;
+            });
