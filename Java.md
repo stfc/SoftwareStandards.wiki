@@ -1,0 +1,1 @@
+Placeholder page for Java coding standards
