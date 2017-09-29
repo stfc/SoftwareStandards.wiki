@@ -10,15 +10,15 @@ Spacing
 
 Liberal spacing is encouraged, to improve human readability. This helps the person writing the code, and also any other people who will maintain the code in future.
 
--Indentation with tabs.
--No whitespace at the end of line or on blank lines.
--Lines should be no longer than 80 characters, and must not exceed 100 (counting tabs as 4 spaces). The only exceptions are for long regexes, and URLs in comments.
--if/else/for/while/try always have braces and always go on multiple lines.
--Unary special-character operators (e.g., !, ++) must not have space next to their operand.
--Any , and ; must not have preceding space.
--Any ; used as a statement terminator must be at the end of the line.
--Any : after a property name in an object definition must not have preceding space.
--The ? and : in a ternary conditional must have space on both sides.
--No filler spaces in empty constructs (e.g., {}, [], fn())
--New line at the end of each file.
--If the entire file is wrapped in a closure, the function body is not indented.
+* Indentation with tabs.
+* No whitespace at the end of line or on blank lines.
+* Lines should be no longer than 80 characters, and must not exceed 100 (counting tabs as 4 spaces). The only exceptions are for long regexes, and URLs in comments.
+* if/else/for/while/try always have braces and always go on multiple lines.
+* Unary special-character operators (e.g., !, ++) must not have space next to their operand.
+* Any , and ; must not have preceding space.
+* Any ; used as a statement terminator must be at the end of the line.
+* Any : after a property name in an object definition must not have preceding space.
+* The ? and : in a ternary conditional must have space on both sides.
+* No filler spaces in empty constructs (e.g., {}, [], fn())
+* New line at the end of each file.
+* If the entire file is wrapped in a closure, the function body is not indented.
