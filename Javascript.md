@@ -6,7 +6,7 @@ Users are recommended to install JSHint (http://jshint.com/install/) and the .js
 
 # Coding Standards
 
-Spacing
+## Spacing
 
 Liberal spacing is encouraged, to improve human readability. This helps the person writing the code, and also any other people who will maintain the code in future.
 
