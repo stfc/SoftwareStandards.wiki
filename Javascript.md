@@ -34,55 +34,14 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
 
     var i = 0;
     
-    if ( condition ) {
+    if (condition) {
         doSomething();
-    } else if ( otherCondition ) {
+    } else if (otherCondition) {
         somethingElse();
     } else {
         otherThing();
     }
      
-    while ( !condition ) {
+    while (!condition) {
         iterating++;
     }
-     
-    for ( ; i < 100; i++ ) {
-        object[ array[ i ] ] = someFn( i );
-    }
-     
-    try {
-     
-        // Expressions
-    } catch ( e ) {
- 
-        // Expressions
-    }
-     
-    array = [ "*" ];
-     
-    array = [ a, b ];
-     
-    foo( arg );
-     
-    foo( options, object[ property ] );
-     
-    foo( [ a, b ], "property", { c: d } );
-     
-    foo( { a: "alpha", b: "beta" } );
-     
-    foo( [ a, b ] );
- 
-    foo( {
-        a: "alpha",
-        b: "beta"
-    } );
-     
-    foo( function() {
-     
-        // Do stuff
-    }, options );
-     
-    foo( data, function() {
-     
-        // Do stuff
-    } );
