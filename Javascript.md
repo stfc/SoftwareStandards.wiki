@@ -171,6 +171,8 @@ The following examples of == demonstrate why this is required:
 
 ## Type Checks
 
+Here are the recommended ways to check types in Javascript.
+
 * String: typeof object === "string"
 * Number: typeof object === "number"
 * Boolean: typeof object === "boolean"
@@ -185,3 +187,67 @@ The following examples of == demonstrate why this is required:
     * Global Variables: typeof variable === "undefined"
     * Local Variables: variable === undefined
     * Properties: object.prop === undefined
+
+## Comments
+
+Comments are encouraged in code, especially in situations where an unusual approach is taken. If a workaround is taken from an online source, the link should be included in a comment, along with why the workaround is needed.
+
+Comments are always preceded by a blank line. Comments start with a capital first letter, but don't require a period at the end, unless you're writing full sentences. There must be a single space between the comment token and the comment text.
+
+Single line comments go over the line they refer to:
+
+    // We need an explicit "bar", because later in the code foo is checked.
+    var foo = "bar";
+ 
+    // Even long comments that span
+    // multiple lines use the single
+    // line comment form.
+
+Multi-line comments are only used for file and function headers.
+
+Inline comments are allowed as an exception when used to annotate special arguments in formal parameter lists or when needed to support a specific development tool:
+	
+
+    function foo(types, selector, data, fn, /* INTERNAL */ one) {
+        // Do stuff
+    }
+
+## Quotes
+
+Double quotes should be always be used.
+
+    var double = "I am wrapped in double quotes";
+
+Strings that require inner quoting must use double outside and single inside.
+
+    var html = "<div id='my-id'></div>";
+
+## Semicolons
+
+Each statement should end in a semicolon. Reliance on ASI (automatic semicolon insertion) is not encouraged.
+
+## Naming Conventions
+
+Variable and function names should be full words, using camel case with a lowercase first letter. Names should be descriptive but not excessively so. Exceptions are allowed for iterators, such as the use of i to represent the index in a loop. Constructors do not need a capital first letter.
+
+    var labelContainer = $("<tr/>").attr("id","date-label-container");
+    var dateInputContainer = $("<tr/>").attr("id","date-input-container");
+
+## Switch Statements
+
+When using switch statements:
+
+* Use a break for each case other than default.
+* Align case statements with the switch.
+
+    switch ( event.keyCode ) {
+    case $.ui.keyCode.ENTER:
+    case $.ui.keyCode.SPACE:
+        x();
+        break;
+    case $.ui.keyCode.ESCAPE:
+        y();
+        break;
+    default:
+        z();
+    }
