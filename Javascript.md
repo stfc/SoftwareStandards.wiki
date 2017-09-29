@@ -22,3 +22,67 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
 * No filler spaces in empty constructs (e.g., {}, [], fn())
 * New line at the end of each file.
 * If the entire file is wrapped in a closure, the function body is not indented.
+
+### Bad Examples
+
+    // Bad
+    if(condition) doSomething();
+    while(!condition) iterating++;
+    for(var i=0;i<100;i++) object[array[i]] = someFn(i);
+
+### Good Examples
+
+    var i = 0;
+    
+    if ( condition ) {
+        doSomething();
+    } else if ( otherCondition ) {
+        somethingElse();
+    } else {
+        otherThing();
+    }
+     
+    while ( !condition ) {
+        iterating++;
+    }
+     
+    for ( ; i < 100; i++ ) {
+        object[ array[ i ] ] = someFn( i );
+    }
+     
+    try {
+     
+        // Expressions
+    } catch ( e ) {
+ 
+        // Expressions
+    }
+     
+    array = [ "*" ];
+     
+    array = [ a, b ];
+     
+    foo( arg );
+     
+    foo( options, object[ property ] );
+     
+    foo( [ a, b ], "property", { c: d } );
+     
+    foo( { a: "alpha", b: "beta" } );
+     
+    foo( [ a, b ] );
+ 
+    foo( {
+        a: "alpha",
+        b: "beta"
+    } );
+     
+    foo( function() {
+     
+        // Do stuff
+    }, options );
+     
+    foo( data, function() {
+     
+        // Do stuff
+    } );
