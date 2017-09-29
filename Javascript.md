@@ -4,7 +4,7 @@ For new users of the langauge, there is a recommended tutorial found here: https
 
 Users are recommended to install JSHint (http://jshint.com/install/) and the .jshintrc configuration file from the repository to check their code before committing.
 
-#Coding Standards
+# Coding Standards
 
 Spacing
 
