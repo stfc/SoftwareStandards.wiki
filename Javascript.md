@@ -12,11 +12,13 @@ JSHint is a linting tool. It runs over javascript code, and identifies how well 
 
 Here are the group's coding standards for Javascript. They are based on the jQuery standards, found here: https://contribute.jquery.org/style-guide/js/.
 
-## Line lengths
+## 1. Layout
+
+### 1.1 Line lengths
 
 Generally, each line of code should be at most 80 characters long. This limit may be broken if needed (for example, for long strings), but this should only be done if the code remains readable.
 
-## Spacing
+### 1.2 Spacing
 
 Liberal spacing is encouraged, to improve human readability. This helps the person writing the code, and also any other people who will maintain the code in future.
 
@@ -55,7 +57,7 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
         iterating++;
     }
 
-## Multi-line Statements
+### 1.3 Multi-line Statements
 
 When a statement is too long to fit on one line, line breaks must occur after an operator.
 
@@ -80,7 +82,7 @@ When a conditional is too long to fit on one line, successive lines must be inde
         doStuff();
     }
 
-### Chained Method Calls
+### 1.4 Chained Method Calls
 
 When a chain of method calls is too long to fit on one line, there must be one call per line, with the first call on a separate line from the object the methods are called on. If the method changes the context, an extra level of indentation must be used.
 
@@ -91,7 +93,7 @@ When a chain of method calls is too long to fit on one line, there must be one c
         .end()
         .appendTo("body");
   
-### Object and Array Expressions
+### 1.5 Object and Array Expressions
 
 Object and array expressions can be on one line if they are short (remember the line length limits). When an expression is too long to fit on one line, there must be one property or element per line, with the opening and closing braces each on their own lines. Property names only need to be quoted if they are reserved words or contain special characters:
 
@@ -139,9 +141,9 @@ Object and array expressions can be on one line if they are short (remember the 
         { key2: val2 }
     ];
 
-## Variable and Function Declarations
+## 2. Variable and Function Declarations
 
-### Naming conventions
+### 2.1 Naming conventions
 
 Variable and function names should be full words. This may be relaxed (for example, using i as an index in a for loop), but the purpose of the variable or function should be immediately clear from the name.
 
@@ -150,7 +152,7 @@ Ideally, names should be in camel case, with a lower case first letter. This sho
     var labelContainer = $("<tr/>").attr("id","date-label-container");
     var dateInputContainer = $("<tr/>").attr("id","date-input-container");
 
-### Functions as Chained Methods
+### 2.2 Functions as Chained Methods
 
 Defining a new function as part of a chained method call is acceptable, as long as the function is fairly simple. If the function is more than a few lines, or requires even simple logic, it should be defined beforehand.
 
@@ -165,7 +167,7 @@ Defining a new function as part of a chained method call is acceptable, as long 
         });
 
 
-## Comments
+## 3. Comments
 
 Comments are encouraged in code, especially in situations where an unusual approach is taken. If a workaround is taken from an online source, the link should be included in a comment, along with why the workaround is needed.
 
@@ -189,13 +191,13 @@ Inline comments are allowed as an exception when used to annotate special argume
         // Do stuff
     }
 
-## Language Specific Standards
+## 4. Language Specific Standards
 
-### Semicolons
+### 4.1 Semicolons
 
 Each statement should end in a semicolon. Reliance on ASI (automatic semicolon insertion) is not encouraged.
 
-### Quotes
+### 4.2 Quotes
 
 Double quotes should be always be used.
 
@@ -205,14 +207,14 @@ Strings that require inner quoting must use double outside and single inside.
 
     var html = "<div id='my-id'></div>";
 
-### Constructors
+### 4.3 Constructors
 
 Constructor functions should always be invoked with argument lists, even when such lists are empty.
 
     throw new Error();
     when = time || new Date();
 
-### Equality
+### 4.4 Equality
 
 Strict equality checks (===) must be used in favor of abstract equality checks (==). The only exception is when checking for undefined and null by way of null. The use of == null is also acceptable in cases where only one of null or undefined may be logically encountered, such as uninitialized variables.
 
@@ -234,7 +236,7 @@ The following examples of == demonstrate why this is required:
 
     ' \t\r\n ' == 0     // true
 
-### Type Checks
+### 4.5 Type Checks
 
 Here are the recommended ways to check types in Javascript.
 
@@ -253,7 +255,7 @@ Here are the recommended ways to check types in Javascript.
     * Local Variables: variable === undefined
     * Properties: object.prop === undefined
 
-### Switch Statements
+### 4.6 Switch Statements
 
 When using switch statements:
 
