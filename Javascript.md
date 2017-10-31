@@ -1,6 +1,10 @@
+# Recommended Pages
+
+## Tutorial
+
 For new users of the langauge, there is a recommended tutorial found here: https://www.w3schools.com/js/default.asp.
 
-# Tools and Libraries
+## Tools and Libraries
 
 JSHint is a linting tool. It runs over javascript code, and identifies how well the code adheres to a set of coding standards. Users are recommended to install it (http://jshint.com/install/) and the .jshintrc configuration file from the repository to check their code before committing.
 
@@ -29,13 +33,13 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
 * New line at the end of each file.
 * If the entire file is wrapped in a closure, the function body is not indented.
 
-### Bad Examples
+#### Bad Examples
 
     if(condition) doSomething();
     while(!condition) iterating++;
     for(var i=0;i<100;i++) object[array[i]] = someFn(i);
 
-### Good Examples
+#### Good Examples
 
     var i = 0;
     
@@ -55,11 +59,11 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
 
 When a statement is too long to fit on one line, line breaks must occur after an operator.
 
-### Bad Example
+#### Bad Example
     var html = "<p>The sum of " + a + " and " + b + " plus " + c
         + " is " + (a + b + c);
  
-### Good Examples
+#### Good Examples
     var html = "<p>The sum of " + a + " and " + b + " plus " + c +
         " is " + (a + b + c);
 
@@ -185,6 +189,21 @@ Inline comments are allowed as an exception when used to annotate special argume
         // Do stuff
     }
 
+## Language Specific Standards
+
+### Semicolons
+
+Each statement should end in a semicolon. Reliance on ASI (automatic semicolon insertion) is not encouraged.
+
+### Quotes
+
+Double quotes should be always be used.
+
+    var double = "I am wrapped in double quotes";
+
+Strings that require inner quoting must use double outside and single inside.
+
+    var html = "<div id='my-id'></div>";
 
 ### Constructors
 
@@ -215,7 +234,7 @@ The following examples of == demonstrate why this is required:
 
     ' \t\r\n ' == 0     // true
 
-## Type Checks
+### Type Checks
 
 Here are the recommended ways to check types in Javascript.
 
@@ -234,26 +253,13 @@ Here are the recommended ways to check types in Javascript.
     * Local Variables: variable === undefined
     * Properties: object.prop === undefined
 
-## Quotes
-
-Double quotes should be always be used.
-
-    var double = "I am wrapped in double quotes";
-
-Strings that require inner quoting must use double outside and single inside.
-
-    var html = "<div id='my-id'></div>";
-
-## Semicolons
-
-Each statement should end in a semicolon. Reliance on ASI (automatic semicolon insertion) is not encouraged.
-
-## Switch Statements
+### Switch Statements
 
 When using switch statements:
 
 * Use a break for each case other than default.
 * Align case statements with the switch.
+
 
     switch ( event.keyCode ) {
     case $.ui.keyCode.ENTER:
