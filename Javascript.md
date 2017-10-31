@@ -16,15 +16,19 @@ Here are the group's coding standards for Javascript. They are based on the jQue
 
 ### 1.1 Line lengths
 
-Generally, each line of code should be at most 80 characters long. This limit may be broken if needed (for example, for long strings), but this should only be done if the code remains readable.
+Generally, each line of code should be at most 80 characters long. This limit may be broken if needed (for example, for long strings such as URLs), but this should only be done if the code remains readable.
 
-### 1.2 Spacing
+### 1.2 Indentation
+
+Indentation should be used to produce readable and maintainable code. It should be to indicate the body of a function or control statement, such as a for or while loop.
+
+The method of indentation must be consistent across a project: either using tabs, or a set number of spaces. The preferred method for Javascript is to use tabs.
+
+### 1.3 Spacing
 
 Liberal spacing is encouraged, to improve human readability. This helps the person writing the code, and also any other people who will maintain the code in future.
 
-* Indentation with tabs.
 * No whitespace at the end of line or on blank lines.
-* Lines should be no longer than 80 characters, and must not exceed 100 (counting tabs as 4 spaces). The only exceptions are for long regexes, and URLs in comments.
 * if/else/for/while/try always have braces and always go on multiple lines.
 * Unary special-character operators (e.g., !, ++) must not have space next to their operand.
 * Any , and ; must not have preceding space.
@@ -33,7 +37,6 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
 * The ? and : in a ternary conditional must have space on both sides.
 * No filler spaces in empty constructs (e.g., {}, [], fn())
 * New line at the end of each file.
-* If the entire file is wrapped in a closure, the function body is not indented.
 
 #### Bad Examples
 
@@ -57,7 +60,7 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
         iterating++;
     }
 
-### 1.3 Multi-line Statements
+### 1.4 Multi-line Statements
 
 When a statement is too long to fit on one line, line breaks must occur after an operator.
 
@@ -82,7 +85,7 @@ When a conditional is too long to fit on one line, successive lines must be inde
         doStuff();
     }
 
-### 1.4 Chained Method Calls
+### 1.5 Chained Method Calls
 
 When a chain of method calls is too long to fit on one line, there must be one call per line, with the first call on a separate line from the object the methods are called on. If the method changes the context, an extra level of indentation must be used.
 
@@ -93,7 +96,7 @@ When a chain of method calls is too long to fit on one line, there must be one c
         .end()
         .appendTo("body");
   
-### 1.5 Object and Array Expressions
+### 1.6 Object and Array Expressions
 
 Object and array expressions can be on one line if they are short (remember the line length limits). When an expression is too long to fit on one line, there must be one property or element per line, with the opening and closing braces each on their own lines. Property names only need to be quoted if they are reserved words or contain special characters:
 
@@ -152,7 +155,11 @@ Ideally, names should be in camel case, with a lower case first letter. This sho
     var labelContainer = $("<tr/>").attr("id","date-label-container");
     var dateInputContainer = $("<tr/>").attr("id","date-input-container");
 
-### 2.2 Functions as Chained Methods
+### 2.2 Function Length
+
+Excessively long functions are discouraged, to improve readability. As a general rule, if a function is significantly longer than a single screen, consider splitting it into several shorter functions. There may be times when this is impossible or impractical, but this should be avoided if possible. 
+
+### 2.3 Functions as Chained Methods
 
 Defining a new function as part of a chained method call is acceptable, as long as the function is fairly simple. If the function is more than a few lines, or requires even simple logic, it should be defined beforehand.
 
@@ -165,7 +172,6 @@ Defining a new function as part of a chained method call is acceptable, as long 
             addDownloadURL();
             increment++;
         });
-
 
 ## 3. Comments
 
@@ -191,13 +197,19 @@ Inline comments are allowed as an exception when used to annotate special argume
         // Do stuff
     }
 
-## 4. Language Specific Standards
+## 4. Error Handling
 
-### 4.1 Semicolons
+Error handling is required for reliability and resilience. Errors should be handled gracefully, and fully logged to the console to aid debugging.
+
+Generally, specific exceptions should be thrown and handled, rather than a general Exception.
+
+## 5. Language Specific Standards
+
+### 5.1 Semicolons
 
 Each statement should end in a semicolon. Reliance on ASI (automatic semicolon insertion) is not encouraged.
 
-### 4.2 Quotes
+### 5.2 Quotes
 
 Double quotes should be always be used.
 
@@ -207,14 +219,14 @@ Strings that require inner quoting must use double outside and single inside.
 
     var html = "<div id='my-id'></div>";
 
-### 4.3 Constructors
+### 5.3 Constructors
 
 Constructor functions should always be invoked with argument lists, even when such lists are empty.
 
     throw new Error();
     when = time || new Date();
 
-### 4.4 Equality
+### 5.4 Equality
 
 Strict equality checks (===) must be used in favor of abstract equality checks (==). The only exception is when checking for undefined and null by way of null. The use of == null is also acceptable in cases where only one of null or undefined may be logically encountered, such as uninitialized variables.
 
@@ -236,7 +248,7 @@ The following examples of == demonstrate why this is required:
 
     ' \t\r\n ' == 0     // true
 
-### 4.5 Type Checks
+### 5.5 Type Checks
 
 Here are the recommended ways to check types in Javascript.
 
@@ -255,7 +267,7 @@ Here are the recommended ways to check types in Javascript.
     * Local Variables: variable === undefined
     * Properties: object.prop === undefined
 
-### 4.6 Switch Statements
+### 5.6 Switch Statements
 
 When using switch statements:
 
