@@ -269,7 +269,7 @@ Here are the recommended ways to check types in Javascript.
 
 ### 5.6 Switch Statements
 
-When using switch statements, use a break for each case other than default. Also, align case statements with the switch
+When using switch statements, use a break for each case other than default. Also, align case statements with the switch.
 
     switch ( event.keyCode ) {
     case $.ui.keyCode.ENTER:
