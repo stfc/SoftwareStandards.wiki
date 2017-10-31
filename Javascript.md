@@ -1,10 +1,16 @@
-Here are the group's coding standards for Javascript. They are based on the jQuery standards, found here: https://contribute.jquery.org/style-guide/js/.
-
 For new users of the langauge, there is a recommended tutorial found here: https://www.w3schools.com/js/default.asp.
 
-Users are recommended to install JSHint (http://jshint.com/install/) and the .jshintrc configuration file from the repository to check their code before committing.
+# Tools and Libraries
+
+JSHint is a linting tool. It runs over javascript code, and identifies how well the code adheres to a set of coding standards. Users are recommended to install it (http://jshint.com/install/) and the .jshintrc configuration file from the repository to check their code before committing.
 
 # Coding Standards
+
+Here are the group's coding standards for Javascript. They are based on the jQuery standards, found here: https://contribute.jquery.org/style-guide/js/.
+
+## Line lengths
+
+Generally, each line of code should be at most 80 characters long. This limit may be broken if needed (for example, for long strings), but this should only be done if the code remains readable.
 
 ## Spacing
 
@@ -45,54 +51,6 @@ Liberal spacing is encouraged, to improve human readability. This helps the pers
         iterating++;
     }
 
-## Object and Array Expressions
-
-Object and array expressions can be on one line if they are short (remember the line length limits). When an expression is too long to fit on one line, there must be one property or element per line, with the opening and closing braces each on their own lines. Property names only need to be quoted if they are reserved words or contain special characters:
-
-### Bad Examples
-    map = { ready: 9,
-        when: 4, "you are": 15 };
-     
-    array = [ 9,
-        4,
-        15 ];
- 
-    array = [ {
-        key: val
-    } ];
- 
-    array = [ {
-        key: val
-    }, {
-        key2: val2
-    } ];
- 
-### Good Examples
-    map = { ready: 9, when: 4, "you are": 15 };
-    //Alternatively
-    map = {
-        ready: 9,
-        when: 4,
-        "you are": 15
-    };
-
-    array = [ 9, 4, 15 ];
-    //Alternatively
-    array = [
-        9,
-        4,
-        15
-    ];
-     
-    array = [ { key: val } ];
-     
-    array = [ { key: val }, { key2: val2 } ];
-     
-    array = [
-        { key: val },
-        { key2: val2 }
-    ];
-
 ## Multi-line Statements
 
 When a statement is too long to fit on one line, line breaks must occur after an operator.
@@ -129,8 +87,70 @@ When a chain of method calls is too long to fit on one line, there must be one c
         .end()
         .appendTo("body");
   
+### Object and Array Expressions
+
+Object and array expressions can be on one line if they are short (remember the line length limits). When an expression is too long to fit on one line, there must be one property or element per line, with the opening and closing braces each on their own lines. Property names only need to be quoted if they are reserved words or contain special characters:
+
+#### Bad Examples
+    map = { ready: 9,
+        when: 4, "you are": 15 };
+     
+    array = [ 9,
+        4,
+        15 ];
+ 
+    array = [ {
+        key: val
+    } ];
+ 
+    array = [ {
+        key: val
+    }, {
+        key2: val2
+    } ];
+ 
+#### Good Examples
+    map = { ready: 9, when: 4, "you are": 15 };
+    //Alternatively
+    map = {
+        ready: 9,
+        when: 4,
+        "you are": 15
+    };
+
+    array = [ 9, 4, 15 ];
+    //Alternatively
+    array = [
+        9,
+        4,
+        15
+    ];
+     
+    array = [ { key: val } ];
+     
+    array = [ { key: val }, { key2: val2 } ];
+     
+    array = [
+        { key: val },
+        { key2: val2 }
+    ];
+
+## Variable and Function Declarations
+
+### Naming conventions
+
+Variable and function names should be full words. This may be relaxed (for example, using i as an index in a for loop), but the purpose of the variable or function should be immediately clear from the name.
+
+Ideally, names should be in camel case, with a lower case first letter. This should be used on all new projects. However, if a project is already using another convention (such as lower case names with underscores as spaces), then this convention should be followed.
+
+    var labelContainer = $("<tr/>").attr("id","date-label-container");
+    var dateInputContainer = $("<tr/>").attr("id","date-input-container");
+
+### Functions as Chained Methods
+
 Defining a new function as part of a chained method call is acceptable, as long as the function is fairly simple. If the function is more than a few lines, or requires even simple logic, it should be defined beforehand.
 
+    //Example of a two-line function defined as a chained method.
     var button = $("<button/>")
         .addClass("btn-default")
         .attr("id","add-button")
@@ -139,6 +159,32 @@ Defining a new function as part of a chained method call is acceptable, as long 
             addDownloadURL();
             increment++;
         });
+
+
+## Comments
+
+Comments are encouraged in code, especially in situations where an unusual approach is taken. If a workaround is taken from an online source, the link should be included in a comment, along with why the workaround is needed.
+
+Comments are always preceded by a blank line. Comments start with a capital first letter, but don't require a period at the end, unless you're writing full sentences. There must be a single space between the comment token and the comment text.
+
+Single line comments go over the line they refer to:
+
+    // We need an explicit "bar", because later in the code foo is checked.
+    var foo = "bar";
+ 
+    // Even long comments that span
+    // multiple lines use the single
+    // line comment form.
+
+Multi-line comments are only used for file and function headers.
+
+Inline comments are allowed as an exception when used to annotate special arguments in formal parameter lists or when needed to support a specific development tool:
+	
+
+    function foo(types, selector, data, fn, /* INTERNAL */ one) {
+        // Do stuff
+    }
+
 
 ### Constructors
 
@@ -188,30 +234,6 @@ Here are the recommended ways to check types in Javascript.
     * Local Variables: variable === undefined
     * Properties: object.prop === undefined
 
-## Comments
-
-Comments are encouraged in code, especially in situations where an unusual approach is taken. If a workaround is taken from an online source, the link should be included in a comment, along with why the workaround is needed.
-
-Comments are always preceded by a blank line. Comments start with a capital first letter, but don't require a period at the end, unless you're writing full sentences. There must be a single space between the comment token and the comment text.
-
-Single line comments go over the line they refer to:
-
-    // We need an explicit "bar", because later in the code foo is checked.
-    var foo = "bar";
- 
-    // Even long comments that span
-    // multiple lines use the single
-    // line comment form.
-
-Multi-line comments are only used for file and function headers.
-
-Inline comments are allowed as an exception when used to annotate special arguments in formal parameter lists or when needed to support a specific development tool:
-	
-
-    function foo(types, selector, data, fn, /* INTERNAL */ one) {
-        // Do stuff
-    }
-
 ## Quotes
 
 Double quotes should be always be used.
@@ -225,13 +247,6 @@ Strings that require inner quoting must use double outside and single inside.
 ## Semicolons
 
 Each statement should end in a semicolon. Reliance on ASI (automatic semicolon insertion) is not encouraged.
-
-## Naming Conventions
-
-Variable and function names should be full words, using camel case with a lowercase first letter. Names should be descriptive but not excessively so. Exceptions are allowed for iterators, such as the use of i to represent the index in a loop. Constructors do not need a capital first letter.
-
-    var labelContainer = $("<tr/>").attr("id","date-label-container");
-    var dateInputContainer = $("<tr/>").attr("id","date-input-container");
 
 ## Switch Statements
 
