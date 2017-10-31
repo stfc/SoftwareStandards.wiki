@@ -274,7 +274,7 @@ When using switch statements:
 * Use a break for each case other than default.
 * Align case statements with the switch.
 
-`
+
     switch ( event.keyCode ) {
     case $.ui.keyCode.ENTER:
     case $.ui.keyCode.SPACE:
@@ -286,4 +286,3 @@ When using switch statements:
     default:
         z();
     }
-`
