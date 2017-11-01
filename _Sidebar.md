@@ -2,5 +2,5 @@
 * [Standards](https://github.com/stfc/SoftwareStandards/wiki/Coding-Standards)
      * [Java](https://github.com/stfc/SoftwareStandards/wiki/Java)
      * [Python](https://github.com/stfc/SoftwareStandards/wiki/Python)
-     * [C++](https://github.com/stfc/SoftwareStandards/wiki/C--)
+     * [C++](https://github.com/stfc/SoftwareStandards/wiki/CPlusPlus)
      * [Javascript](https://github.com/stfc/SoftwareStandards/wiki/Javascript)
