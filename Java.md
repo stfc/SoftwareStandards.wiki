@@ -2,7 +2,7 @@
 
 ## Tutorial
 
-_Recommended tutorial- must be graduate friendly_
+[This](http://math.hws.edu/eck/cs124/downloads/javanotes7-linked.pdf) is the recommended tutorial for people learning Java for the first time.
 
 ## Tools and Libraries
 
